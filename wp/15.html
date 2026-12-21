@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 15</title>
+</head>
+<body>
+  <h3>Program 15: Write a JavaScript program to generate factorial of a number using loops.</h3>
+  <button onclick="copyCode()">Copy</button>
+  <pre><code id="code">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Factorial&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Factorial of a number&lt;/h1&gt;
+
+    &lt;script&gt;
+        let n = parseInt(prompt(&quot;Enter a number: &quot;));
+        let fact = 1;
+        
+        for(let i = 1; i &lt;= n; i++){
+            fact = fact * i;
+        }
+
+        document.write(&quot;Factorial of &quot;, n, &quot; is &quot;, fact);
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <script>
+    function copyCode() {
+      const code = document.getElementById("code").innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector("button");
+        btn.innerText = "Copied!";
+        setTimeout(() => btn.innerText = "Copy", 1500);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 9</title>
+</head>
+<body>
+  <h3>Program 9: Design a webpage using Inline, Internal, and External CSS.</h3>
+  <button onclick="copyCode()">Copy</button>
+  <pre><code id="code">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Types of styles&lt;/title&gt;
+    &lt;style&gt;
+        .internal{
+            color: red;
+        }
+    &lt;/style&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1 style=&quot;color: blue;&quot;&gt;Inline Style&lt;/h1&gt;
+    &lt;h1 class=&quot;internal&quot;&gt;Internal Style&lt;/h1&gt;
+    &lt;h1 class=&quot;external&quot;&gt;External Style&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+  <h4>style.css</h4>
+  <button onclick="copyEl(this, 'extra-code')">Copy</button>
+  <pre><code id="extra-code">.external {
+    color: green;
+}</code></pre>
+  <script>
+    function copyEl(btn, id) {
+      const code = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = "Copied!";
+        setTimeout(() => btn.innerText = orig, 1500);
+      });
+    }
+    function copyCode() {
+      const code = document.getElementById("code").innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector("button");
+        btn.innerText = "Copied!";
+        setTimeout(() => btn.innerText = "Copy", 1500);
+      });
+    }
+  </script>
+</body>
+</html>

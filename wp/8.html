@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 8</title>
+</head>
+<body>
+  <h3>Program 8: Create a webpage using semantic HTML tags such as header, nav, section, article, and footer.</h3>
+  <button onclick="copyCode()">Copy</button>
+  <pre><code id="code">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Sematic HTML&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Welcome to SSMRV College&lt;/h1&gt;
+    &lt;/header&gt;
+
+    &lt;nav&gt;
+        &lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;
+        &lt;a href=&quot;#&quot;&gt;About&lt;/a&gt;
+        &lt;a href=&quot;#&quot;&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;main&gt;
+        &lt;section id=&quot;courses&quot;&gt;
+            &lt;h2&gt;Course Offered&lt;/h2&gt;
+            &lt;article&gt;
+                &lt;h3&gt;BCA&lt;/h3&gt;
+                &lt;h3&gt;B.Com&lt;/h3&gt;
+                &lt;h3&gt;BBA&lt;/h3&gt;
+                &lt;p&gt;We offer a range of courses&lt;/p&gt;
+            &lt;/article&gt;
+        &lt;/section&gt;
+
+
+        &lt;section&gt;
+            &lt;h2&gt;Facilities&lt;/h2&gt;
+            &lt;article&gt;
+                &lt;p&gt;We high tech labs and library&lt;/p&gt;
+            &lt;/article&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;&amp;copy; 2026 SSMRV College. All rights reserved.&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <script>
+    function copyCode() {
+      const code = document.getElementById("code").innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector("button");
+        btn.innerText = "Copied!";
+        setTimeout(() => btn.innerText = "Copy", 1500);
+      });
+    }
+  </script>
+</body>
+</html>

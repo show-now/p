@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 3</title>
+</head>
+<body>
+  <h3>Program 3: Create a webpage containing hyperlinks to different websites and internal page links.</h3>
+  <button onclick="copyCode()">Copy</button>
+  <pre><code id="code">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Hyperlink&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Useful links&lt;/h1&gt;
+
+    &lt;a href=&quot;https://google.com&quot;&gt;External Link&lt;/a&gt;
+    &lt;a href=&quot;about.html&quot;&gt;About&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+  <h4>about.html</h4>
+  <button onclick="copyEl(this, 'extra-code')">Copy</button>
+  <pre><code id="extra-code">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;About&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;About&lt;/h1&gt;
+    &lt;p&gt;Welcome to SSMRV College.&lt;/p&gt;
+    &lt;a href=&quot;index.html&quot;&gt;Back to Home&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <script>
+    function copyEl(btn, id) {
+      const code = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = "Copied!";
+        setTimeout(() => btn.innerText = orig, 1500);
+      });
+    }
+    function copyCode() {
+      const code = document.getElementById("code").innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector("button");
+        btn.innerText = "Copied!";
+        setTimeout(() => btn.innerText = "Copy", 1500);
+      });
+    }
+  </script>
+</body>
+</html>

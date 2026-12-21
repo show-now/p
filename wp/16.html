@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 16</title>
+</head>
+<body>
+  <h3>Program 16: Develop a JavaScript program for form validation (name, email, mobile number).</h3>
+  <button onclick="copyCode()">Copy</button>
+  <pre><code id="code">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Form Validation&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Form Validation&lt;/h1&gt;
+    &lt;form onsubmit=&quot;return validate()&quot;&gt;
+        &lt;label for=&quot;name&quot;&gt;Name: &lt;/label&gt;
+        &lt;input type=&quot;text&quot; name=&quot;name&quot; id=&quot;name&quot;&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;label for=&quot;email&quot;&gt;Email: &lt;/label&gt;
+        &lt;input type=&quot;email&quot; name=&quot;email&quot; id=&quot;email&quot;&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;label for=&quot;phone&quot;&gt;Phone: &lt;/label&gt;
+        &lt;input type=&quot;number&quot; name=&quot;phone&quot; id=&quot;phone&quot;&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;input type=&quot;submit&quot; value=&quot;Submit&quot;&gt;
+        &lt;input type=&quot;reset&quot; value=&quot;Reset&quot;&gt;
+    &lt;/form&gt;
+
+    &lt;script&gt;
+        function validate(){
+            let name = document.getElementById(&quot;name&quot;).value;
+            let email = document.getElementById(&quot;email&quot;).value;
+            let phone = document.getElementById(&quot;phone&quot;).value;
+
+            if (name == null || name == &quot;&quot;){
+                alert(&quot;Enter Name&quot;);
+                return false;
+            } else if (!email.includes(&quot;@&quot;) || !email.includes(&quot;.&quot;)){
+                alert(&quot;Enter Valid Email&quot;);
+                return false;                
+            } else if (phone.length &lt; 10 || phone.length &gt; 10){
+                alert(&quot;Enter Valid Phone No&quot;);
+                return false;
+            } else {
+                return true;
+            }
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <script>
+    function copyCode() {
+      const code = document.getElementById("code").innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector("button");
+        btn.innerText = "Copied!";
+        setTimeout(() => btn.innerText = "Copy", 1500);
+      });
+    }
+  </script>
+</body>
+</html>

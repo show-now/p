@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 6</title>
+</head>
+<body>
+  <h3>Program 6: Create ordered, unordered, and definition lists for course details.</h3>
+  <button onclick="copyCode()">Copy</button>
+  <pre><code id="code">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Lists&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Course Details&lt;/h1&gt;
+    &lt;h3&gt;Bachelors&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;BCA&lt;/li&gt;
+        &lt;li&gt;B.Com&lt;/li&gt;
+        &lt;li&gt;BBA&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;h3&gt;Masters&lt;/h3&gt;
+    &lt;ol&gt;
+        &lt;li&gt;MCA&lt;/li&gt;
+        &lt;li&gt;M.Com&lt;/li&gt;
+        &lt;li&gt;MBA&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;h3&gt;Course Definition&lt;/h3&gt;
+    &lt;dl&gt;
+        &lt;dt&gt;BCA&lt;/dt&gt;
+        &lt;dd&gt;Bachelors of Computer Application&lt;/dd&gt;
+
+        &lt;dt&gt;B.Com&lt;/dt&gt;
+        &lt;dd&gt;Bachelors of Commerce&lt;/dd&gt;
+
+        &lt;dt&gt;BBA&lt;/dt&gt;
+        &lt;dd&gt;Bachelors of Busines Administration&lt;/dd&gt;
+
+        &lt;dt&gt;MCA&lt;/dt&gt;
+        &lt;dd&gt;Masters of Computer Application&lt;/dd&gt;
+
+        &lt;dt&gt;M.Com&lt;/dt&gt;
+        &lt;dd&gt;Masters of Commerce&lt;/dd&gt;
+
+        &lt;dt&gt;MBA&lt;/dt&gt;
+        &lt;dd&gt;Masters of Business Administration&lt;/dd&gt;
+    &lt;/dl&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <script>
+    function copyCode() {
+      const code = document.getElementById("code").innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector("button");
+        btn.innerText = "Copied!";
+        setTimeout(() => btn.innerText = "Copy", 1500);
+      });
+    }
+  </script>
+</body>
+</html>

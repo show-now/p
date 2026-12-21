@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 11</title>
+</head>
+<body>
+  <h3>Program 11: Create a webpage demonstrating the CSS Box Model (margin, border, padding, box-sizing).</h3>
+  <button onclick="copyCode()">Copy</button>
+  <pre><code id="code">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;CSS Box Model&lt;/title&gt;
+    &lt;style&gt;
+    .box {
+      box-sizing: border-box;
+      width: 300px;
+
+      margin: 40px auto;
+      border: 4px solid green;
+      padding: 20px;
+
+      background-color: #f0f0f0;
+
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class=&quot;box&quot;&gt;
+        &lt;h2&gt;CSS Box Model&lt;/h2&gt;
+        &lt;p&gt;This box uses margin, padding, border, and box-sizing.&lt;/p&gt;
+    &lt;/div&gt;  
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <script>
+    function copyCode() {
+      const code = document.getElementById("code").innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector("button");
+        btn.innerText = "Copied!";
+        setTimeout(() => btn.innerText = "Copy", 1500);
+      });
+    }
+  </script>
+</body>
+</html>

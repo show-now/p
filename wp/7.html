@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 7</title>
+</head>
+<body>
+  <h3>Program 7: Develop a student registration form using HTML form controls.</h3>
+  <button onclick="copyCode()">Copy</button>
+  <pre><code id="code">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Form&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Student Registration Form&lt;/h1&gt;
+    &lt;form action=&quot;&quot;&gt;
+        &lt;label for=&quot;name&quot;&gt;Name:&lt;/label&gt;
+        &lt;input type=&quot;text&quot; name=&quot;name&quot; id=&quot;name&quot;&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;label for=&quot;email&quot;&gt;Email:&lt;/label&gt;
+        &lt;input type=&quot;email&quot; name=&quot;email&quot; id=&quot;email&quot;&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;label for=&quot;roll&quot;&gt;Roll No:&lt;/label&gt;
+        &lt;input type=&quot;number&quot; name=&quot;rool&quot; id=&quot;roll&quot;&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;label for=&quot;address&quot;&gt;Address:&lt;/label&gt;
+        &lt;textarea name=&quot;address&quot; id=&quot;address&quot; cols=&quot;30&quot; rows=&quot;10&quot;&gt;&lt;/textarea&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;label&gt;Gender:&lt;/label&gt;
+        &lt;input type=&quot;radio&quot; name=&quot;gender&quot; id=&quot;male&quot;&gt;Male
+        &lt;input type=&quot;radio&quot; name=&quot;gender&quot; id=&quot;female&quot;&gt;Female&lt;br&gt;&lt;br&gt;
+
+        &lt;label for=&quot;course&quot;&gt;Course:&lt;/label&gt;
+        &lt;select&gt;
+            &lt;option value=&quot;BCA&quot;&gt;BCA&lt;/option&gt;
+            &lt;option value=&quot;B.Com&quot;&gt;B.Com&lt;/option&gt;
+            &lt;option value=&quot;BBA&quot;&gt;BBA&lt;/option&gt;
+        &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+
+        &lt;label for=&quot;checkbox&quot;&gt;Languages Known:&lt;/label&gt;
+        &lt;input type=&quot;checkbox&quot; name=&quot;language&quot; id=&quot;English&quot;&gt;English
+        &lt;input type=&quot;checkbox&quot; name=&quot;language&quot; id=&quot;Hindi&quot;&gt;Hindi
+        &lt;input type=&quot;checkbox&quot; name=&quot;language&quot; id=&quot;Kannada&quot;&gt;Kannada&lt;br&gt;&lt;br&gt;
+    
+        &lt;input type=&quot;submit&quot; value=&quot;Submit&quot;&gt;
+        &lt;input type=&quot;reset&quot; value=&quot;Reset&quot;&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <script>
+    function copyCode() {
+      const code = document.getElementById("code").innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector("button");
+        btn.innerText = "Copied!";
+        setTimeout(() => btn.innerText = "Copy", 1500);
+      });
+    }
+  </script>
+</body>
+</html>

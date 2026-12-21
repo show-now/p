@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 12</title>
+</head>
+<body>
+  <h3>Program 12: Create a responsive CSS Grid Layout.</h3>
+  <button onclick="copyCode()">Copy</button>
+  <pre><code id="code">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;CSS Grid Layout&lt;/title&gt;
+    &lt;style&gt;
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .box {
+      border: 2px solid blue;
+      padding: 20px;
+      background-color: lightblue;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .grid-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;CSS Grid Layout&lt;/h2&gt;
+    &lt;div class=&quot;grid-container&quot;&gt;
+        &lt;div class=&quot;box&quot;&gt;Web Programming&lt;/div&gt;
+        &lt;div class=&quot;box&quot;&gt;Software Engineering&lt;/div&gt;
+        &lt;div class=&quot;box&quot;&gt;Data Analytics&lt;/div&gt;
+        &lt;div class=&quot;box&quot;&gt;Cryptography and Network Security&lt;/div&gt;
+        &lt;div class=&quot;box&quot;&gt;Quantitative Techniques&lt;/div&gt;
+        &lt;div class=&quot;box&quot;&gt;Soft Skills&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <script>
+    function copyCode() {
+      const code = document.getElementById("code").innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector("button");
+        btn.innerText = "Copied!";
+        setTimeout(() => btn.innerText = "Copy", 1500);
+      });
+    }
+  </script>
+</body>
+</html>

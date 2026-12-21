@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 2</title>
+</head>
+<body>
+  <h3>Program 2: Design a webpage using text formatting tags such as bold, italic, underline, superscript, and subscript.</h3>
+  <button onclick="copyCode()">Copy</button>
+  <pre><code id="code">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Text Formatting&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Text Formatting&lt;/h1&gt;
+    &lt;p&gt;&lt;b&gt;This text is bold.&lt;/b&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;i&gt;This text is italic.&lt;/i&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;u&gt;This text is underline.&lt;/u&gt;&lt;/p&gt;
+    &lt;p&gt;This is a subscript H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;
+    &lt;p&gt;This is superscript 2&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <script>
+    function copyCode() {
+      const code = document.getElementById("code").innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector("button");
+        btn.innerText = "Copied!";
+        setTimeout(() => btn.innerText = "Copy", 1500);
+      });
+    }
+  </script>
+</body>
+</html>

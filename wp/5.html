@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program 5</title>
+</head>
+<body>
+  <h3>Program 5: Design a timetable using HTML tables with rowspan and colspan.</h3>
+  <button onclick="copyCode()">Copy</button>
+  <pre><code id="code">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Time Table&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Time Table&lt;/h1&gt;
+    &lt;table border=&quot;1px&quot;&gt;
+        &lt;tr&gt;
+            &lt;th&gt;9:45 - 10:45&lt;/th&gt;
+            &lt;th&gt;10:45 - 11:45&lt;/th&gt;
+            &lt;th&gt;11:45 - 12:45&lt;/th&gt;
+            &lt;th&gt;12:45 - 1:45&lt;/th&gt;
+            &lt;th&gt;1:45 - 2:45&lt;/th&gt;
+            &lt;th&gt;2:45 - 3:45&lt;/th&gt;
+        &lt;/tr&gt;
+
+        &lt;tr&gt;
+            &lt;th&gt;Monday&lt;/th&gt;
+            &lt;td&gt;WP&lt;/td&gt;
+            &lt;td&gt;DA&lt;/td&gt;
+            &lt;td&gt;CS&lt;/td&gt;
+            &lt;td rowspan=&quot;6&quot;&gt;Lunch&lt;/td&gt;
+            &lt;td colspan=&quot;2&quot;&gt;WP - Lab&lt;/td&gt;
+        &lt;/tr&gt;
+
+        &lt;tr&gt;
+            &lt;th&gt;Tuesday&lt;/th&gt;
+            &lt;td&gt;DA&lt;/td&gt;
+            &lt;td&gt;CS&lt;/td&gt;
+            &lt;td&gt;DS&lt;/td&gt;
+            &lt;td colspan=&quot;2&quot;&gt;DA - Lab&lt;/td&gt;
+        &lt;/tr&gt;
+
+        &lt;tr&gt;
+            &lt;th&gt;Wednesday&lt;/th&gt;
+            &lt;td&gt;CS&lt;/td&gt;
+            &lt;td&gt;DS&lt;/td&gt;
+            &lt;td&gt;WP&lt;/td&gt;
+            &lt;td colspan=&quot;2&quot;&gt;CS - Lab&lt;/td&gt;
+        &lt;/tr&gt;
+
+        &lt;tr&gt;
+            &lt;th&gt;Thursday&lt;/th&gt;
+            &lt;td&gt;DS&lt;/td&gt;
+            &lt;td&gt;WP&lt;/td&gt;
+            &lt;td&gt;DA&lt;/td&gt;
+            &lt;td colspan=&quot;2&quot;&gt;DS - Lab&lt;/td&gt;
+        &lt;/tr&gt;
+
+        &lt;tr&gt;
+            &lt;th&gt;Friday&lt;/th&gt;
+            &lt;td&gt;WP&lt;/td&gt;
+            &lt;td&gt;CS&lt;/td&gt;
+            &lt;td&gt;DA&lt;/td&gt;
+            &lt;td&gt;DS&lt;/td&gt;
+            &lt;td&gt;Library&lt;/td&gt;
+        &lt;/tr&gt;
+
+        &lt;tr&gt;
+            &lt;th&gt;Saturday&lt;/th&gt;
+            &lt;td&gt;DA&lt;/td&gt;
+            &lt;td&gt;DS&lt;/td&gt;
+            &lt;td&gt;CS&lt;/td&gt;
+            &lt;td&gt;WP&lt;/td&gt;
+            &lt;td&gt;Sports&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <script>
+    function copyCode() {
+      const code = document.getElementById("code").innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector("button");
+        btn.innerText = "Copied!";
+        setTimeout(() => btn.innerText = "Copy", 1500);
+      });
+    }
+  </script>
+</body>
+</html>
