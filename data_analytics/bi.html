@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PowerBI_Lab_Manual.ipynb - Jupyter Notebook</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: #eeeeee;
+      color: #212121;
+      margin: 0;
+      padding: 0;
+    }
+    /* Top Jupyter Header */
+    .jp-header {
+      background: #ffffff;
+      border-bottom: 1px solid #d4d4d4;
+      padding: 6px 16px;
+    }
+    .jp-title-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .jp-brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 18px;
+      color: #424242;
+      font-weight: 500;
+    }
+    .jp-nb-name {
+      font-size: 15px;
+      color: #333;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+    .jp-nb-name:hover { background: #f0f0f0; }
+    .jp-checkpoint {
+      font-size: 12px;
+      color: #777;
+      margin-left: 6px;
+    }
+    .jp-kernel-status {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #555;
+    }
+    .kernel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid #4caf50;
+      background: transparent;
+      display: inline-block;
+    }
+    /* Menu Bar */
+    .jp-menubar {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      color: #333;
+      padding: 2px 0 4px 0;
+      user-select: none;
+    }
+    .jp-menubar span { cursor: default; padding: 2px 4px; border-radius: 2px; }
+    .jp-menubar span:hover { background: #f0f0f0; }
+    /* Toolbar */
+    .jp-toolbar {
+      background: #f7f7f7;
+      border-bottom: 1px solid #d4d4d4;
+      padding: 5px 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tb-btn {
+      background: #ffffff;
+      border: 1px solid #cccccc;
+      border-radius: 2px;
+      padding: 3px 8px;
+      font-size: 12px;
+      color: #333;
+      cursor: default;
+    }
+    .tb-select {
+      background: #ffffff;
+      border: 1px solid #cccccc;
+      border-radius: 2px;
+      padding: 2px 6px;
+      font-size: 12px;
+      color: #333;
+    }
+    .tb-sep {
+      width: 1px;
+      height: 18px;
+      background: #d4d4d4;
+      margin: 0 4px;
+    }
+    /* Navigation bar between notebooks */
+    .jp-nav {
+      max-width: 980px;
+      margin: 14px auto 0 auto;
+      padding: 0 12px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-label {
+      font-size: 12px;
+      color: #616161;
+      margin-right: 4px;
+    }
+    .nav-pill {
+      text-decoration: none;
+      font-family: monospace;
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 3px;
+      background: #ffffff;
+      border: 1px solid #d4d4d4;
+      color: #333;
+    }
+    .nav-pill:hover { background: #e8eaf6; border-color: #9fa8da; }
+    .nav-pill.active {
+      background: #303f9f;
+      border-color: #303f9f;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    /* Notebook Container */
+    .jp-notebook {
+      max-width: 980px;
+      margin: 12px auto 40px auto;
+      background: #ffffff;
+      border: 1px solid #d4d4d4;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      padding: 24px 20px;
+      min-height: 360px;
+    }
+    .jp-cell {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border-left: 4px solid #42a5f5;
+      padding-left: 8px;
+    }
+    .jp-prompt {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 13px;
+      color: #303f9f;
+      min-width: 64px;
+      padding-top: 10px;
+      text-align: right;
+      user-select: none;
+    }
+    .jp-input-area {
+      flex: 1;
+      border: 1px solid #cfcfcf;
+      border-radius: 2px;
+      background: #f7f7f7;
+      position: relative;
+      overflow: hidden;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: #ffffff;
+      border: 1px solid #bdbdbd;
+      border-radius: 3px;
+      padding: 3px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      color: #333;
+    }
+    .copy-btn:hover { background: #eeeeee; }
+    .copy-btn.copied {
+      background: #e8f5e9;
+      border-color: #66bb6a;
+      color: #2e7d32;
+    }
+    pre {
+      margin: 0;
+      padding: 10px 14px;
+      overflow-x: auto;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #212121;
+    }
+      .tb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 24px;
+    }
+      .jp-sticky-top {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      /* box-shadow: 0 2px 4px rgba(0,0,0,0.06); */
+    }
+    .tok-kw { color: #008000; font-weight: 600; }
+    .tok-string { color: #ba2121; }
+    .tok-number { color: #008000; }
+    .tok-comment { color: #408080; font-style: italic; }
+    .tok-builtin { color: #008000; }
+      .jp-menubar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 0 4px 0;
+    }
+    .jp-top-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .jp-top-btn {
+      background: #ffffff;
+      border: 1px solid #cccccc;
+      border-radius: 2px;
+      padding: 3px 10px;
+      font-size: 12px;
+      color: #333333;
+      cursor: default;
+    }
+    .jp-trusted {
+      border: 1px solid #cccccc;
+      border-radius: 2px;
+      padding: 2px 8px;
+      font-size: 12px;
+      color: #555555;
+      background: #ffffff;
+    }
+      code[contenteditable="true"] {
+      outline: none;
+      display: block;
+      min-height: 24px;
+    }
+    .jp-input-area:focus-within {
+      border-color: #42a5f5;
+      background: #ffffff;
+    }
+      .jp-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e7e7e7;
+      padding: 6px 20px 0 20px;
+    }
+    .jp-title-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #efefef;
+    }
+    .jp-menubar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0;
+      font-size: 13px;
+    }
+    .jp-toolbar {
+      background: #f8f8f8;
+      border-bottom: 1px solid #d4d4d4;
+      padding: 5px 20px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+      .jp-menubar-row {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      width: 100%;
+    }
+    .jp-menubar {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center;
+      gap: 16px;
+      padding: 2px 0;
+    }
+    .jp-kernel-status {
+      margin-left: auto !important;
+      white-space: nowrap;
+    }
+      .copy-btn {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #d4d4d4;
+      color: #555555;
+    }
+      .tb-group {
+      display: inline-flex;
+      margin-right: 4px;
+    }
+    .tb-group .tb-btn {
+      border-radius: 0;
+      margin-left: -1px;
+    }
+    .tb-group .tb-btn:first-child {
+      border-top-left-radius: 2px;
+      border-bottom-left-radius: 2px;
+      margin-left: 0;
+    }
+    .tb-group .tb-btn:last-child {
+      border-top-right-radius: 2px;
+      border-bottom-right-radius: 2px;
+    }
+      .jp-toolbar {
+      margin: 0 -20px;
+      padding: 5px 20px;
+    }
+      .jp-md-cell {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 8px 8px 8px;
+      margin-bottom: 14px;
+    }
+    .jp-md-body {
+      flex: 1;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #212121;
+    }
+    .jp-md-body h1 { font-size: 22px; margin: 0 0 10px 0; border-bottom: 1px solid #e0e0e0; padding-bottom: 6px; }
+    .jp-md-body h2 { font-size: 18px; margin: 4px 0 10px 0; color: #1a237e; }
+    .jp-md-body p { margin: 6px 0; }
+    .jp-md-body ul, .jp-md-body ol { margin: 6px 0 10px 22px; padding: 0; }
+    .jp-md-body li { margin: 3px 0; }
+    .jp-md-body code { background: #f5f5f5; padding: 1px 5px; border-radius: 3px; font-family: monospace; font-size: 0.9em; color: #c7254e; }
+    .jp-md-body table { border-collapse: collapse; margin: 10px 0 14px 0; font-size: 13.5px; width: 100%; }
+    .jp-md-body th, .jp-md-body td { border: 1px solid #dcdcdc; padding: 6px 10px; text-align: left; }
+    .jp-md-body th { background: #f7f7f7; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="jp-sticky-top">
+  <div class="jp-header">
+    <div class="jp-title-bar">
+      <div class="jp-brand">
+        <svg viewBox="0 0 44 51" width="26" height="30" xmlns="http://www.w3.org/2000/svg">
+  <path d="M22 4c-9.9 0-18.3 5.2-21.5 12.4 3.7-5 11.9-8.4 21.5-8.4s17.8 3.4 21.5 8.4C40.3 9.2 31.9 4 22 4z" fill="#F37626"/>
+  <path d="M22 47c9.9 0 18.3-5.2 21.5-12.4-3.7 5-11.9 8.4-21.5 8.4S4.2 39.6.5 34.6C3.7 41.8 12.1 47 22 47z" fill="#F37626"/>
+  <circle cx="36" cy="7" r="3" fill="#616161"/>
+  <circle cx="8" cy="44" r="3" fill="#616161"/>
+  <circle cx="6" cy="9" r="2.2" fill="#9E9E9E"/>
+</svg>
+        <span>jupyter</span>
+      </div>
+      <span class="jp-nb-name">PowerBI_Lab_Manual.ipynb</span>
+      <span class="jp-checkpoint">Last Checkpoint: a few seconds ago (autosaved)</span>
+      <div class="jp-top-actions">
+        <svg width="22" height="22" viewBox="0 0 24 24" title="Python 3"><path fill="#3776AB" d="M11.9 2C7.4 2 7.7 3.9 7.7 3.9v2h4.3v.6H5.8S3 6.2 3 10.6s2.4 4.2 2.4 4.2h1.4v-2s-.1-2.4 2.4-2.4h4.2s2.3 0 2.3-2.2V4.3S16.1 2 11.9 2zm-2.3 1.4a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/><path fill="#FFD43B" d="M12.1 22c4.5 0 4.2-1.9 4.2-1.9v-2h-4.3v-.6h6.2s2.8.3 2.8-4.1-2.4-4.2-2.4-4.2h-1.4v2s.1 2.4-2.4 2.4h-4.2s-2.3 0-2.3 2.2v3.9S7.9 22 12.1 22zm2.3-1.4a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6z"/></svg>
+        <button class="jp-top-btn">Quit</button>
+      </div>
+    </div>
+    <div class=\"jp-menubar-row\">
+      <div class=\"jp-menubar-row\">
+      <div class="jp-menubar-row">
+      <div class="jp-menubar">
+        <span>File</span><span>Edit</span><span>View</span><span>Insert</span>
+        <span>Cell</span><span>Kernel</span><span>Widgets</span><span>Help</span>
+      </div>
+      <div class="jp-kernel-status">
+        <span class="jp-trusted" title="Notebook is trusted">Trusted</span>
+        <span style="color:#ccc; margin:0 4px;">|</span>
+        <span>Python 3 (ipykernel)</span>
+        <span class="kernel-dot" title="Kernel Idle"></span>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <div class="jp-toolbar">
+    <div class="tb-group">
+      <button class="tb-btn" title="Save and Checkpoint"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4.5L11.5 1H2zm2 1h6v4H4V2zm1 1v2h4V3H5zm-1 6h8v5H4V9z"/></svg></button>
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn" title="Insert Cell Below"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 2a.75.75 0 0 1 .75.75v4.5h4.5a.75.75 0 0 1 0 1.5h-4.5v4.5a.75.75 0 0 1-1.5 0v-4.5h-4.5a.75.75 0 0 1 0-1.5h4.5v-4.5A.75.75 0 0 1 8 2z"/></svg></button>
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn" title="Cut Selected Cells"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M5.5 2.5a2 2 0 1 0-1.3 3.5l2.6 2-2.6 2a2 2 0 1 0 1.3 3.5L8 9.8l4.2 3.2a.75.75 0 1 0 .9-1.2L9.2 8l3.9-3.8a.75.75 0 1 0-.9-1.2L8 6.2 5.5 2.5z"/></svg></button>
+      <button class="tb-btn" title="Copy Selected Cells"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H6zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1H2z"/></svg></button>
+      <button class="tb-btn" title="Paste Cells Below"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M6 1a1 1 0 0 0-1 1H3.5A1.5 1.5 0 0 0 2 3.5v10A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 12.5 2H11a1 1 0 0 0-1-1H6zm0 1h4v1H6V2z"/></svg></button>
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn" title="Move Selected Cells Up"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.3L3.3 8l1.1 1.1L7.25 6.2V13h1.5V6.2l2.85 2.9L12.7 8 8 3.3z"/></svg></button>
+      <button class="tb-btn" title="Move Selected Cells Down"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 12.7L12.7 8l-1.1-1.1-2.85 2.9V3h-1.5v6.8L4.4 6.9 3.3 8 8 12.7z"/></svg></button>
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn tb-run" title="Run"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5-9-5.5z"/></svg><span>Run</span></button>
+      <button class="tb-btn" title="Interrupt the Kernel"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="3" width="10" height="10" rx="1"/></svg></button>
+      <button class="tb-btn" title="Restart the Kernel"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 2.5a5.5 5.5 0 1 0 5.2 7.3.75.75 0 1 1 1.4.5A7 7 0 1 1 8 1a6.9 6.9 0 0 1 4.9 2l1.1-1.1V6h-4.1l1.5-1.5A5.5 5.5 0 0 0 8 2.5z"/></svg></button>
+      <button class="tb-btn" title="Restart the Kernel, then re-run the whole notebook"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2 3.5v9l5.5-4.5L2 3.5zm6.5 0v9L14 8 8.5 3.5z"/></svg></button>
+    </div>
+    <select class="tb-select"><option>Code</option><option selected>Markdown</option><option>Raw NBConvert</option></select>
+    <div class="tb-group">
+      <button class="tb-btn" title="open the command palette"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M1 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4zm2 1v2h2V5H3zm3 0v2h2V5H6zm3 0v2h2V5H9zm3 0v2h2V5h-2zM3 8v2h2V8H3zm3 0v2h5V8H6zm6 0v2h2V8h-2z"/></svg></button>
+    </div>
+  </div>
+  </div>
+
+  <div class="jp-notebook">
+    <div class="jp-md-cell" style=" border-left: 4px solid #42a5f5;">
+      <div class="jp-prompt"></div>
+      <div class="jp-md-body"><h1>POWER BI DATA ANALYTICS LAB MANUAL</h1>
+<p><strong>Common Dataset Excel File:</strong> <code>PowerBI_Part_B_Lab_Dataset.xlsx</code></p>
+<p>The workbook contains multiple related tables:</p>
+<table><thead><tr><th>Sheet</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>Sales_2025</code></td><td>Sales transactions for 2025</td></tr>
+<tr><td><code>Sales_2026</code></td><td>Sales transactions for 2026</td></tr>
+<tr><td><code>Products</code></td><td>Product details</td></tr>
+<tr><td><code>Customers</code></td><td>Customer details</td></tr>
+<tr><td><code>Stores</code></td><td>Store/location details</td></tr>
+<tr><td><code>Targets</code></td><td>State-wise sales targets</td></tr>
+</tbody></table>
+<p>This is useful because you can practice loading, cleaning, appending, merging, visualizing, filtering, mapping, drill-through and bookmarks using the same business scenario.</p>
+<p>Microsoft&#x27;s current Power BI documentation also recommends using <strong>Get Data → Excel</strong> to connect an Excel workbook and <strong>Transform Data</strong> to open Power Query Editor. <em>(Microsoft Learn)</em></p></div>
+    </div>
+    <div class="jp-md-cell" style=" border-left: 4px solid transparent;">
+      <div class="jp-prompt"></div>
+      <div class="jp-md-body"><h2>EXPERIMENT – 1</h2>
+<p><strong>Title:</strong> Installing Power BI Desktop, Exploring the Interface and Loading Data from an Excel File</p>
+<p><strong>Aim:</strong> To install Power BI Desktop, explore its basic interface and load data from an Excel workbook.</p>
+<p><strong>Problem Statement:</strong> Install Power BI Desktop, explore the interface, and load data from an Excel file.</p>
+<p><strong>Theory:</strong></p>
+<p>Power BI Desktop is a Microsoft application used to connect to data sources, transform data, create data models and build interactive reports.</p>
+<p>Power BI Desktop primarily provides:</p>
+<ol>
+<li>Report View</li>
+<li>Data/Table View</li>
+<li>Model View</li>
+</ol>
+<p>Power Query Editor is used for preparing and transforming data before it is loaded into the report model. <em>(Microsoft Learn)</em></p>
+<p><strong>Software Requirements:</strong></p>
+<ul>
+<li>Windows computer</li>
+<li>Power BI Desktop</li>
+<li>Microsoft Excel</li>
+<li><code>PowerBI_Part_B_Lab_Dataset.xlsx</code></li>
+</ul>
+<p><strong>Procedure:</strong></p>
+<p><strong>Step 1 – Install Power BI Desktop</strong></p>
+<ol>
+<li>Open a web browser.</li>
+<li>Go to the official Microsoft Power BI download page.</li>
+<li>Download Power BI Desktop.</li>
+<li>Install the application.</li>
+<li>Launch Power BI Desktop.</li>
+</ol>
+<p>Microsoft currently provides Power BI Desktop through the Microsoft Store or Microsoft Download Center. <em>(Microsoft Learn)</em></p>
+<p><strong>Step 2 – Explore the Interface</strong></p>
+<p>After opening Power BI Desktop, identify:</p>
+<ul>
+<li>Home ribbon</li>
+<li>Report View</li>
+<li>Table/Data View</li>
+<li>Model View</li>
+<li>Visualizations pane</li>
+<li>Data/Fields pane</li>
+<li>Filters pane</li>
+<li>Report canvas</li>
+</ul>
+<p>Power BI Desktop currently provides Report, Table and Model views for working with reports and data models. <em>(Microsoft Learn)</em></p>
+<p><strong>Step 3 – Load Excel Data</strong></p>
+<ol>
+<li>Open Power BI Desktop.</li>
+<li>Select: <code>Home → Get Data → Excel Workbook</code></li>
+<li>Select: <code>PowerBI_Part_B_Lab_Dataset.xlsx</code></li>
+<li>Click <strong>Open</strong>.</li>
+<li>The Navigator window will appear.</li>
+<li>Observe the available sheets.</li>
+<li>Select <code>Sales_2025</code>.</li>
+<li>Click <strong>Load</strong>.</li>
+</ol>
+<p>Power BI&#x27;s Excel connection allows the student to select worksheet/table data from the Navigator and either Load it directly or choose Transform Data first. <em>(Microsoft Learn)</em></p>
+<p><strong>Expected Result:</strong></p>
+<p>The <code>Sales_2025</code> table will appear in Power BI. Students should be able to see fields such as:</p>
+<ul>
+<li><code>OrderID</code></li>
+<li><code>OrderDate</code></li>
+<li><code>ProductID</code></li>
+<li><code>CustomerID</code></li>
+<li><code>StoreID</code></li>
+<li><code>Quantity</code></li>
+<li><code>UnitPrice</code></li>
+<li><code>SalesAmount</code></li>
+<li><code>PaymentMode</code></li>
+</ul>
+<p><strong>Result:</strong></p>
+<p>Thus, Power BI Desktop was installed successfully, its interface was explored, and data from an Excel workbook was successfully loaded.</p></div>
+    </div>
+    <div class="jp-md-cell" style=" border-left: 4px solid transparent;">
+      <div class="jp-prompt"></div>
+      <div class="jp-md-body"><h2>EXPERIMENT – 2</h2>
+<p><strong>Title:</strong> Cleaning and Transforming Data Using Power Query Editor</p>
+<p><strong>Aim:</strong> To clean and transform the dataset using Power Query Editor.</p>
+<p><strong>Problem Statement:</strong> Use Power Query Editor to clean and transform a dataset.</p>
+<p><strong>Theory:</strong></p>
+<p>Power Query is the data preparation component of Power BI. It allows users to:</p>
+<ul>
+<li>remove unnecessary columns,</li>
+<li>rename columns,</li>
+<li>change data types,</li>
+<li>filter rows,</li>
+<li>remove duplicates,</li>
+<li>replace values,</li>
+<li>create calculated/custom columns,</li>
+<li>group data.</li>
+</ul>
+<p>Microsoft describes these operations as common query tasks in Power Query Editor. <em>(Microsoft Learn)</em></p>
+<p><strong>Procedure:</strong></p>
+<ul>
+<li><strong>Step 1:</strong> Open the Power BI file from Experiment 1.</li>
+<li><strong>Step 2:</strong> Select: <code>Home → Transform Data</code>. Power Query Editor opens.</li>
+<li><strong>Step 3 – Examine the Data:</strong> Select <code>Sales_2025</code> from the Queries pane. Observe:</li>
+<li>column names</li>
+<li>data types</li>
+<li>missing values</li>
+<li>duplicate records</li>
+<li><strong>Step 4 – Change Data Types:</strong> Check the following:</li>
+</ul>
+<table><thead><tr><th>Column</th><th>Required Type</th></tr></thead><tbody>
+<tr><td><code>OrderID</code></td><td>Text</td></tr>
+<tr><td><code>OrderDate</code></td><td>Date</td></tr>
+<tr><td><code>ProductID</code></td><td>Text</td></tr>
+<tr><td><code>CustomerID</code></td><td>Text</td></tr>
+<tr><td><code>StoreID</code></td><td>Text</td></tr>
+<tr><td><code>Quantity</code></td><td>Whole Number</td></tr>
+<tr><td><code>UnitPrice</code></td><td>Decimal Number</td></tr>
+<tr><td><code>SalesAmount</code></td><td>Decimal Number</td></tr>
+<tr><td><code>PaymentMode</code></td><td>Text</td></tr>
+</tbody></table>
+<p>To change a data type:</p>
+<ol>
+<li>Select the column.</li>
+<li>Click the data type icon.</li>
+<li>Select the required type.</li>
+</ol>
+<p>Correct data types are important because Power BI may automatically detect types, but the detection should be checked by the student. <em>(Microsoft Learn)</em></p>
+<ul>
+<li><strong>Step 5 – Rename a Column:</strong></li>
+</ul>
+<ol>
+<li>Right-click <code>SalesAmount</code>.</li>
+<li>Select <strong>Rename</strong>.</li>
+<li>Rename it as: <code>Total Sales</code></li>
+</ol>
+<ul>
+<li><strong>Step 6 – Filter Data:</strong></li>
+</ul>
+<ol>
+<li>Select the <code>PaymentMode</code> dropdown.</li>
+<li>Observe the available payment methods.</li>
+<li>Select only the required values.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<ul>
+<li><strong>Step 7 – Remove an Unnecessary Column:</strong></li>
+</ul>
+<p>Select a column that is not required for the particular analysis. Right-click → <strong>Remove</strong>.</p>
+<ul>
+<li><strong>Step 8 – Create a Custom Column:</strong></li>
+</ul>
+<p>Go to: <code>Add Column → Custom Column</code></p>
+<ul>
+<li>Create: <code>OrderValue</code></li>
+<li>Formula: <code>[Quantity] * [UnitPrice]</code></li>
+<li><strong>Step 9 – Observe Applied Steps:</strong></li>
+</ul>
+<p>Look at the Applied Steps section. Students should observe that Power Query records each transformation.</p>
+<ul>
+<li><strong>Step 10 – Load the Data:</strong></li>
+</ul>
+<p>Click: <code>Home → Close &amp; Apply</code>. The transformed data is loaded into Power BI.</p>
+<p><strong>Result:</strong></p>
+<p>The dataset was successfully cleaned and transformed using Power Query Editor.</p></div>
+    </div>
+    <div class="jp-md-cell" style=" border-left: 4px solid transparent;">
+      <div class="jp-prompt"></div>
+      <div class="jp-md-body"><h2>EXPERIMENT – 3</h2>
+<p><strong>Title:</strong> Combining Data from Multiple Tables Using Power Query</p>
+<p><strong>Aim:</strong> To combine data from multiple tables using Merge and Append operations in Power Query.</p>
+<p><strong>Problem Statement:</strong> Use Power Query Editor to combine data from multiple tables.</p>
+<p><strong>Theory:</strong></p>
+<p>There are two important ways to combine data in Power Query:</p>
+<ul>
+<li><strong>Append:</strong> Append adds rows from one table below another table. For example:</li>
+</ul>
+<p><code>Sales_2025 + Sales_2026 → All_Sales</code></p>
+<p>Microsoft states that Append combines the contents of tables into a single table. <em>(Microsoft Learn)</em></p>
+<ul>
+<li><strong>Merge:</strong> Merge combines columns from related tables using a common column. For example:</li>
+</ul>
+<p><code>Sales + Products</code> using <code>ProductID</code></p>
+<p><strong>Procedure – Part A: Append</strong></p>
+<ol>
+<li><strong>Step 1:</strong> Open: <code>Transform Data</code></li>
+<li><strong>Step 2:</strong> Select: <code>Home → Append Queries → Append Queries as New</code></li>
+<li><strong>Step 3:</strong> Select: <code>Sales_2025</code>, <code>Sales_2026</code></li>
+<li><strong>Step 4:</strong> Click <strong>OK</strong>.</li>
+<li><strong>Step 5:</strong> Rename the new query: <code>All_Sales</code></li>
+</ol>
+<p><strong>Procedure – Part B: Merge</strong></p>
+<ol>
+<li><strong>Step 1:</strong> Select <code>All_Sales</code>.</li>
+<li><strong>Step 2:</strong> Select: <code>Home → Merge Queries → Merge Queries as New</code></li>
+<li><strong>Step 3:</strong> Select: <code>Products</code></li>
+<li><strong>Step 4:</strong> Select the common field: <code>ProductID</code> in both tables.</li>
+<li><strong>Step 5:</strong> Select the appropriate join.</li>
+<li><strong>Step 6:</strong> Click <strong>OK</strong>.</li>
+<li><strong>Step 7:</strong> An additional column containing the matching Product table will appear.</li>
+<li><strong>Step 8:</strong> Click the expand icon. Select: <code>ProductName</code>, <code>Category</code>, <code>UnitPrice</code>.</li>
+<li><strong>Step 9:</strong> Click <strong>OK</strong>. Now the sales data contains product information.</li>
+</ol>
+<p><strong>Result:</strong></p>
+<p>The 2025 and 2026 sales tables were successfully appended and the resulting table was merged with the Products table.</p></div>
+    </div>
+    <div class="jp-md-cell" style=" border-left: 4px solid transparent;">
+      <div class="jp-prompt"></div>
+      <div class="jp-md-body"><h2>EXPERIMENT – 4</h2>
+<p><strong>Title:</strong> Creating Basic Visualizations Using Bar Chart, Column Chart and Pie Chart</p>
+<p><strong>Aim:</strong> To visualize sales data using basic chart types in Power BI.</p>
+<p><strong>Problem Statement:</strong> Visualize data using basic chart types – Bar Chart, Column Chart and Pie Chart by loading a dataset.</p>
+<p><strong>Procedure:</strong></p>
+<p>Load the <code>All_Sales</code> table created in Experiment 3.</p>
+<p><strong>A. Column Chart</strong></p>
+<ul>
+<li><strong>Objective:</strong> Display total sales by product category.</li>
+<li><strong>Steps:</strong></li>
+</ul>
+<ol>
+<li>Go to Report View.</li>
+<li>Select <strong>Clustered Column Chart</strong>.</li>
+<li>Drag: <code>Category</code> to X-axis.</li>
+<li>Drag: <code>Total Sales</code> to Y-axis / Y-axis Values.</li>
+<li>Observe the chart.</li>
+</ol>
+<ul>
+<li><strong>Interpretation:</strong> The column chart compares sales across product categories.</li>
+</ul>
+<p><strong>B. Bar Chart</strong></p>
+<ul>
+<li><strong>Objective:</strong> Display sales by product.</li>
+<li><strong>Steps:</strong></li>
+</ul>
+<ol>
+<li>Select <strong>Bar Chart</strong>.</li>
+<li>Drag: <code>ProductName</code> to the category/axis field.</li>
+<li>Drag: <code>Total Sales</code> to the value field.</li>
+</ol>
+<p>The chart displays the products according to their sales.</p>
+<p><strong>C. Pie Chart</strong></p>
+<ul>
+<li><strong>Objective:</strong> Display the contribution of different payment modes to sales.</li>
+<li><strong>Steps:</strong></li>
+</ul>
+<ol>
+<li>Select <strong>Pie Chart</strong>.</li>
+<li>Drag: <code>PaymentMode</code> to Legend.</li>
+<li>Drag: <code>Total Sales</code> to Values.</li>
+</ol>
+<p>The pie chart displays the percentage contribution of each payment mode.</p>
+<p><strong>Result:</strong></p>
+<p>Bar, column and pie charts were successfully created to visualize the sales data.</p></div>
+    </div>
+    <div class="jp-md-cell" style=" border-left: 4px solid transparent;">
+      <div class="jp-prompt"></div>
+      <div class="jp-md-body"><h2>EXPERIMENT – 5</h2>
+<p><strong>Title:</strong> Creating Cards, Maps and Matrices in Power BI</p>
+<p><strong>Aim:</strong> To create advanced visualizations using Cards, Maps and Matrix visuals.</p>
+<p><strong>Problem Statement:</strong> Use cards, maps and matrices for advanced visuals by loading a dataset.</p>
+<p><strong>A. Card Visual</strong></p>
+<p>A Card displays a single important value.</p>
+<ul>
+<li><strong>Objective:</strong> Display total sales.</li>
+<li><strong>Steps:</strong></li>
+</ul>
+<ol>
+<li>Select <strong>Card</strong>.</li>
+<li>Drag: <code>Total Sales</code> to the card.</li>
+</ol>
+<p>The card displays the total sales amount.</p>
+<ul>
+<li><strong>Create another Card:</strong></li>
+</ul>
+<p>Create a card for <code>Quantity</code>. This displays total quantity sold.</p>
+<p><strong>B. Map Visual</strong></p>
+<p>The dataset contains city and state information.</p>
+<ul>
+<li><strong>Steps:</strong></li>
+</ul>
+<ol>
+<li>Select a <strong>Map</strong> visual.</li>
+<li>Drag <code>State</code> or <code>City</code> to the Location field.</li>
+<li>Drag <code>Total Sales</code> to the appropriate size/value field.</li>
+<li>Observe the sales distribution geographically.</li>
+</ol>
+<p>Power BI supports map visuals and other report visuals; the exact visual names/options can vary slightly by the installed Power BI Desktop version. <em>(Microsoft Learn)</em></p>
+<p><strong>C. Matrix Visual</strong></p>
+<ul>
+<li><strong>Objective:</strong> Display sales by state and product category.</li>
+<li><strong>Steps:</strong></li>
+</ul>
+<ol>
+<li>Select <strong>Matrix</strong>.</li>
+<li>Drag: <code>State</code> to Rows.</li>
+<li>Drag: <code>Category</code> to Columns.</li>
+<li>Drag: <code>Total Sales</code> to Values.</li>
+</ol>
+<p>The matrix displays sales by state and category.</p>
+<p><strong>Result:</strong></p>
+<p>Card, map and matrix visualizations were successfully created.</p></div>
+    </div>
+    <div class="jp-md-cell" style=" border-left: 4px solid transparent;">
+      <div class="jp-prompt"></div>
+      <div class="jp-md-body"><h2>EXPERIMENT – 6</h2>
+<p><strong>Title:</strong> Enhancing Dashboard Interactivity Using Slicers and Filters</p>
+<p><strong>Aim:</strong> To improve dashboard interactivity using slicers and filters.</p>
+<p><strong>Problem Statement:</strong> Enhance dashboard interactivity using slicers and filters.</p>
+<p><strong>Theory:</strong></p>
+<p>A Slicer is a visual filter that allows the user to interactively select values. Power BI also provides:</p>
+<ul>
+<li>Visual-level filters</li>
+<li>Page-level filters</li>
+<li>Report-level filters</li>
+<li>Drillthrough filters <em>(Microsoft Learn)</em></li>
+</ul>
+<p><strong>Procedure – Slicer</strong></p>
+<ol>
+<li><strong>Step 1:</strong> Open the report page.</li>
+<li><strong>Step 2:</strong> Select <strong>Slicer</strong>.</li>
+<li><strong>Step 3:</strong> Drag: <code>Category</code> into the slicer.</li>
+<li><strong>Step 4:</strong> Select: <code>Electronics</code> from the slicer.</li>
+</ol>
+<p>Observe that the other visuals respond to the selection.</p>
+<p><strong>Create Second Slicer:</strong></p>
+<p>Create another slicer using: <code>State</code>.</p>
+<p>Students can now select a state and observe the change in:</p>
+<ul>
+<li>Total Sales</li>
+<li>Product sales</li>
+<li>Payment mode</li>
+<li>Category</li>
+<li>Maps</li>
+</ul>
+<p><strong>Using Filters:</strong></p>
+<ul>
+<li><strong>Visual-Level Filter:</strong></li>
+</ul>
+<ol>
+<li>Select a visual.</li>
+<li>Open the Filters pane.</li>
+<li>Add <code>Category</code>.</li>
+<li>Select the desired category. Only that visual is affected.</li>
+</ol>
+<ul>
+<li><strong>Page-Level Filter:</strong></li>
+</ul>
+<ol>
+<li>Open Filters pane.</li>
+<li>Add <code>State</code> under Page filters.</li>
+<li>Select a state. All visuals on that page are affected.</li>
+</ol>
+<ul>
+<li><strong>Report-Level Filter:</strong></li>
+</ul>
+<p>Add a field under Report filters. This applies the filter across the report.</p>
+<p>Microsoft distinguishes visual, page, report and drillthrough filters in Power BI. <em>(Microsoft Learn)</em></p>
+<p><strong>Result:</strong></p>
+<p>Dashboard interactivity was successfully enhanced using slicers and filters.</p></div>
+    </div>
+    <div class="jp-md-cell" style=" border-left: 4px solid transparent;">
+      <div class="jp-prompt"></div>
+      <div class="jp-md-body"><h2>EXPERIMENT – 7</h2>
+<p><strong>Title:</strong> Using Drill-Through Pages and Bookmarks for Navigation and Detail Views</p>
+<p><strong>Aim:</strong> To create drill-through pages and bookmarks for navigation and detailed analysis.</p>
+<p><strong>Problem Statement:</strong> Use drill-through pages and bookmarks for navigation and detail views.</p>
+<p><strong>Part A – Drill-Through</strong></p>
+<ul>
+<li><strong>Objective:</strong> Create a detailed Product page that users can reach from the main dashboard.</li>
+<li><strong>Step 1 – Create a New Page:</strong> Click <code>+ New Page</code>. Rename it: <code>Product Details</code>.</li>
+<li><strong>Step 2 – Add Drill-Through Field:</strong> In the <code>Product Details</code> page:</li>
+</ul>
+<ol>
+<li>Find the Drill-through field area.</li>
+<li>Drag: <code>ProductName</code> into the drill-through field.</li>
+</ol>
+<ul>
+<li><strong>Step 3 – Add Visuals:</strong> Create:</li>
+<li>Card → <code>Total Sales</code></li>
+<li>Card → <code>Quantity</code></li>
+<li>Column Chart → <code>Sales by Month</code></li>
+<li>Table → <code>Order details</code></li>
+<li><strong>Step 4 – Return Button:</strong> Add a Back button to return to the main report page.</li>
+<li><strong>Step 5 – Test Drill-Through:</strong> Go to the main sales chart. Right-click a product. Select: <code>Drill through → Product Details</code>. The <code>Product Details</code> page will display information for the selected product.</li>
+</ul>
+<p>Drillthrough is specifically designed to allow users to move from summary information to a detailed report page focused on a selected entity. <em>(Microsoft Learn)</em></p>
+<p><strong>Part B – Bookmarks</strong></p>
+<ul>
+<li><strong>Objective:</strong> Create different report views using bookmarks. For example:</li>
+<li><code>Sales Overview</code></li>
+<li><code>Product Analysis</code></li>
+<li><code>Regional Analysis</code></li>
+<li><strong>Step 1:</strong> Create a report page containing several visuals.</li>
+<li><strong>Step 2:</strong> Open: <code>View → Bookmarks</code></li>
+<li><strong>Step 3:</strong> Arrange the report in the desired state.</li>
+<li><strong>Step 4:</strong> Select: <strong>Add Bookmark</strong>. Rename it: <code>Sales Overview</code>.</li>
+<li><strong>Step 5:</strong> Change the visible visuals or slicer selections. Create another bookmark: <code>Product Analysis</code>.</li>
+<li><strong>Step 6:</strong> Create a third bookmark: <code>Regional Analysis</code>.</li>
+<li><strong>Step 7 – Add Buttons:</strong> Add buttons to the report. Assign each button to the appropriate bookmark. Now the user can click <code>Sales Overview → Product Analysis → Regional Analysis</code> to move between different report views.</li>
+</ul>
+<p>Bookmarks can save the current page state, including filters, slicer selections, visual visibility and other report states. <em>(Microsoft Learn)</em></p>
+<p><strong>Result:</strong></p>
+<p>The report was successfully enhanced using:</p>
+<ul>
+<li>Drill-through pages</li>
+<li>Bookmarks</li>
+<li>Buttons</li>
+<li>Interactive navigation</li>
+</ul></div>
+    </div>
+    <div class="jp-md-cell" style=" border-left: 4px solid transparent;">
+      <div class="jp-prompt"></div>
+      <div class="jp-md-body"><h2>Recommended Final Dashboard</h2>
+<p>You will be able to make or finish one complete dashboard after Experiment 7.</p>
+<p><strong>Page 1 – Sales Overview</strong></p>
+<p>Include:</p>
+<ul>
+<li><strong>Cards:</strong> Total Sales, Total Quantity, Number of Orders</li>
+<li><strong>Charts:</strong> Sales by Category (Column Chart), Sales by Product (Bar Chart), Sales by Payment Mode (Pie Chart)</li>
+<li><strong>Map:</strong> Sales by State</li>
+<li><strong>Slicers:</strong> Year, State, Category, Payment Mode</li>
+</ul>
+<p><strong>Page 2 – Product Analysis</strong></p>
+<p>Include:</p>
+<ul>
+<li>Product-wise sales</li>
+<li>Category-wise sales</li>
+<li>Quantity sold</li>
+<li>Product table</li>
+<li>Product slicer</li>
+</ul>
+<p><strong>Page 3 – Regional Analysis</strong></p>
+<p>Include:</p>
+<ul>
+<li>State-wise sales</li>
+<li>City-wise sales</li>
+<li>Map</li>
+<li>Matrix of State × Category</li>
+<li>State slicer</li>
+</ul>
+<p><strong>Page 4 – Product Details</strong></p>
+<p>Use: <code>Drill-through → ProductName</code></p>
+<p>Show:</p>
+<ul>
+<li>Product name</li>
+<li>Category</li>
+<li>Total sales</li>
+<li>Quantity sold</li>
+<li>Customer details</li>
+<li>Store details</li>
+<li>Order information</li>
+</ul>
+<p><strong>Dataset Mapping Summary:</strong></p>
+<table><thead><tr><th>Experiment</th><th>Dataset / Sheet to Use</th></tr></thead><tbody>
+<tr><td>1. Load Excel</td><td><code>Sales_2025</code></td></tr>
+<tr><td>2. Clean / Transform</td><td><code>Sales_2025</code></td></tr>
+<tr><td>3. Combine Tables</td><td><code>Sales_2025</code> + <code>Sales_2026</code> + <code>Products</code> + <code>Customers</code></td></tr>
+<tr><td>4. Basic Charts</td><td><code>All_Sales</code></td></tr>
+<tr><td>5. Cards / Maps / Matrix</td><td><code>All_Sales</code> + <code>Customers</code> / <code>Stores</code></td></tr>
+<tr><td>6. Slicers / Filters</td><td>Complete report</td></tr>
+<tr><td>7. Drill-through / Bookmarks</td><td>Complete report</td></tr>
+</tbody></table>
+<p><em>Note:</em> Power BI&#x27;s interface is updated regularly, so the exact location or name of a visual/pane can look slightly different between versions, while the underlying workflow remains the same. <em>(Microsoft Learn)</em></p></div>
+    </div>
+  </div>
+
+  <script>
+    function copyCode(btn) {
+      const text = document.getElementById("code-block").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "Copy";
+          btn.classList.remove("copied");
+        }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>

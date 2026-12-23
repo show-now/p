@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5.py - Jupyter Notebook</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: #eeeeee;
+      color: #212121;
+      margin: 0;
+      padding: 0;
+    }
+    /* Top Jupyter Header */
+    .jp-header {
+      background: #ffffff;
+      border-bottom: 1px solid #d4d4d4;
+      padding: 6px 16px;
+    }
+    .jp-title-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .jp-brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 18px;
+      color: #424242;
+      font-weight: 500;
+    }
+    .jp-nb-name {
+      font-size: 15px;
+      color: #333;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+    .jp-nb-name:hover { background: #f0f0f0; }
+    .jp-checkpoint {
+      font-size: 12px;
+      color: #777;
+      margin-left: 6px;
+    }
+    .jp-kernel-status {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #555;
+    }
+    .kernel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid #4caf50;
+      background: transparent;
+      display: inline-block;
+    }
+    /* Menu Bar */
+    .jp-menubar {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      color: #333;
+      padding: 2px 0 4px 0;
+      user-select: none;
+    }
+    .jp-menubar span { cursor: default; padding: 2px 4px; border-radius: 2px; }
+    .jp-menubar span:hover { background: #f0f0f0; }
+    /* Toolbar */
+    .jp-toolbar {
+      background: #f7f7f7;
+      border-bottom: 1px solid #d4d4d4;
+      padding: 5px 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tb-btn {
+      background: #ffffff;
+      border: 1px solid #cccccc;
+      border-radius: 2px;
+      padding: 3px 8px;
+      font-size: 12px;
+      color: #333;
+      cursor: default;
+    }
+    .tb-select {
+      background: #ffffff;
+      border: 1px solid #cccccc;
+      border-radius: 2px;
+      padding: 2px 6px;
+      font-size: 12px;
+      color: #333;
+    }
+    .tb-sep {
+      width: 1px;
+      height: 18px;
+      background: #d4d4d4;
+      margin: 0 4px;
+    }
+    /* Navigation bar between notebooks */
+    .jp-nav {
+      max-width: 980px;
+      margin: 14px auto 0 auto;
+      padding: 0 12px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-label {
+      font-size: 12px;
+      color: #616161;
+      margin-right: 4px;
+    }
+    .nav-pill {
+      text-decoration: none;
+      font-family: monospace;
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 3px;
+      background: #ffffff;
+      border: 1px solid #d4d4d4;
+      color: #333;
+    }
+    .nav-pill:hover { background: #e8eaf6; border-color: #9fa8da; }
+    .nav-pill.active {
+      background: #303f9f;
+      border-color: #303f9f;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    /* Notebook Container */
+    .jp-notebook {
+      max-width: 980px;
+      margin: 12px auto 40px auto;
+      background: #ffffff;
+      border: 1px solid #d4d4d4;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      padding: 24px 20px;
+      min-height: 360px;
+    }
+    .jp-cell {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border-left: 4px solid #42a5f5;
+      padding-left: 8px;
+    }
+    .jp-prompt {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 13px;
+      color: #303f9f;
+      min-width: 64px;
+      padding-top: 10px;
+      text-align: right;
+      user-select: none;
+    }
+    .jp-input-area {
+      flex: 1;
+      border: 1px solid #cfcfcf;
+      border-radius: 2px;
+      background: #f7f7f7;
+      position: relative;
+      overflow: hidden;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: #ffffff;
+      border: 1px solid #bdbdbd;
+      border-radius: 3px;
+      padding: 3px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      color: #333;
+    }
+    .copy-btn:hover { background: #eeeeee; }
+    .copy-btn.copied {
+      background: #e8f5e9;
+      border-color: #66bb6a;
+      color: #2e7d32;
+    }
+    pre {
+      margin: 0;
+      padding: 10px 14px;
+      overflow-x: auto;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #212121;
+    }
+      .tb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 24px;
+    }
+      .jp-sticky-top {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      /* box-shadow: 0 2px 4px rgba(0,0,0,0.06); */
+    }
+    .tok-kw { color: #008000; font-weight: 600; }
+    .tok-string { color: #ba2121; }
+    .tok-number { color: #008000; }
+    .tok-comment { color: #408080; font-style: italic; }
+    .tok-builtin { color: #008000; }
+      .jp-menubar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 0 4px 0;
+    }
+    .jp-top-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .jp-top-btn {
+      background: #ffffff;
+      border: 1px solid #cccccc;
+      border-radius: 2px;
+      padding: 3px 10px;
+      font-size: 12px;
+      color: #333333;
+      cursor: default;
+    }
+    .jp-trusted {
+      border: 1px solid #cccccc;
+      border-radius: 2px;
+      padding: 2px 8px;
+      font-size: 12px;
+      color: #555555;
+      background: #ffffff;
+    }
+      code[contenteditable="true"] {
+      outline: none;
+      display: block;
+      min-height: 24px;
+    }
+    .jp-input-area:focus-within {
+      border-color: #42a5f5;
+      background: #ffffff;
+    }
+      .jp-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e7e7e7;
+      padding: 6px 20px 0 20px;
+    }
+    .jp-title-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #efefef;
+    }
+    .jp-menubar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0;
+      font-size: 13px;
+    }
+    .jp-toolbar {
+      background: #f8f8f8;
+      border-bottom: 1px solid #d4d4d4;
+      padding: 5px 20px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+      .jp-menubar-row {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      width: 100%;
+    }
+    .jp-menubar {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center;
+      gap: 16px;
+      padding: 2px 0;
+    }
+    .jp-kernel-status {
+      margin-left: auto !important;
+      white-space: nowrap;
+    }
+      .copy-btn {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #d4d4d4;
+      color: #555555;
+    }
+      .tb-group {
+      display: inline-flex;
+      margin-right: 4px;
+    }
+    .tb-group .tb-btn {
+      border-radius: 0;
+      margin-left: -1px;
+    }
+    .tb-group .tb-btn:first-child {
+      border-top-left-radius: 2px;
+      border-bottom-left-radius: 2px;
+      margin-left: 0;
+    }
+    .tb-group .tb-btn:last-child {
+      border-top-right-radius: 2px;
+      border-bottom-right-radius: 2px;
+    }
+      .jp-toolbar {
+      margin: 0 -20px;
+      padding: 5px 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="jp-sticky-top">
+  <div class="jp-header">
+    <div class="jp-title-bar">
+      <div class="jp-brand">
+        <svg viewBox="0 0 44 51" width="26" height="30" xmlns="http://www.w3.org/2000/svg">
+  <path d="M22 4c-9.9 0-18.3 5.2-21.5 12.4 3.7-5 11.9-8.4 21.5-8.4s17.8 3.4 21.5 8.4C40.3 9.2 31.9 4 22 4z" fill="#F37626"/>
+  <path d="M22 47c9.9 0 18.3-5.2 21.5-12.4-3.7 5-11.9 8.4-21.5 8.4S4.2 39.6.5 34.6C3.7 41.8 12.1 47 22 47z" fill="#F37626"/>
+  <circle cx="36" cy="7" r="3" fill="#616161"/>
+  <circle cx="8" cy="44" r="3" fill="#616161"/>
+  <circle cx="6" cy="9" r="2.2" fill="#9E9E9E"/>
+</svg>
+        <span>jupyter</span>
+      </div>
+      <span class="jp-nb-name">5.py</span>
+      <span class="jp-checkpoint">Last Checkpoint: a few seconds ago (autosaved)</span>
+      <div class="jp-top-actions">
+        <svg width="22" height="22" viewBox="0 0 24 24" title="Python 3"><path fill="#3776AB" d="M11.9 2C7.4 2 7.7 3.9 7.7 3.9v2h4.3v.6H5.8S3 6.2 3 10.6s2.4 4.2 2.4 4.2h1.4v-2s-.1-2.4 2.4-2.4h4.2s2.3 0 2.3-2.2V4.3S16.1 2 11.9 2zm-2.3 1.4a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/><path fill="#FFD43B" d="M12.1 22c4.5 0 4.2-1.9 4.2-1.9v-2h-4.3v-.6h6.2s2.8.3 2.8-4.1-2.4-4.2-2.4-4.2h-1.4v2s.1 2.4-2.4 2.4h-4.2s-2.3 0-2.3 2.2v3.9S7.9 22 12.1 22zm2.3-1.4a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6z"/></svg>
+        <button class="jp-top-btn">Quit</button>
+      </div>
+    </div>
+    <div class=\"jp-menubar-row\">
+      <div class=\"jp-menubar-row\">
+      <div class="jp-menubar-row">
+      <div class="jp-menubar">
+        <span>File</span><span>Edit</span><span>View</span><span>Insert</span>
+        <span>Cell</span><span>Kernel</span><span>Widgets</span><span>Help</span>
+      </div>
+      <div class="jp-kernel-status">
+        <span class="jp-trusted" title="Notebook is trusted">Trusted</span>
+        <span style="color:#ccc; margin:0 4px;">|</span>
+        <span>Python 3 (ipykernel)</span>
+        <span class="kernel-dot" title="Kernel Idle"></span>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <div class="jp-toolbar">
+    <div class="tb-group">
+      <button class="tb-btn" title="Save and Checkpoint"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4.5L11.5 1H2zm2 1h6v4H4V2zm1 1v2h4V3H5zm-1 6h8v5H4V9z"/></svg></button>
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn" title="Insert Cell Below"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 2a.75.75 0 0 1 .75.75v4.5h4.5a.75.75 0 0 1 0 1.5h-4.5v4.5a.75.75 0 0 1-1.5 0v-4.5h-4.5a.75.75 0 0 1 0-1.5h4.5v-4.5A.75.75 0 0 1 8 2z"/></svg></button>
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn" title="Cut Selected Cells"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M5.5 2.5a2 2 0 1 0-1.3 3.5l2.6 2-2.6 2a2 2 0 1 0 1.3 3.5L8 9.8l4.2 3.2a.75.75 0 1 0 .9-1.2L9.2 8l3.9-3.8a.75.75 0 1 0-.9-1.2L8 6.2 5.5 2.5z"/></svg></button>
+      <button class="tb-btn" title="Copy Selected Cells"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H6zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1H2z"/></svg></button>
+      <button class="tb-btn" title="Paste Cells Below"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M6 1a1 1 0 0 0-1 1H3.5A1.5 1.5 0 0 0 2 3.5v10A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 12.5 2H11a1 1 0 0 0-1-1H6zm0 1h4v1H6V2z"/></svg></button>
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn" title="Move Selected Cells Up"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.3L3.3 8l1.1 1.1L7.25 6.2V13h1.5V6.2l2.85 2.9L12.7 8 8 3.3z"/></svg></button>
+      <button class="tb-btn" title="Move Selected Cells Down"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 12.7L12.7 8l-1.1-1.1-2.85 2.9V3h-1.5v6.8L4.4 6.9 3.3 8 8 12.7z"/></svg></button>
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn tb-run" title="Run"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5-9-5.5z"/></svg><span>Run</span></button>
+      <button class="tb-btn" title="Interrupt the Kernel"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="3" width="10" height="10" rx="1"/></svg></button>
+      <button class="tb-btn" title="Restart the Kernel"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 2.5a5.5 5.5 0 1 0 5.2 7.3.75.75 0 1 1 1.4.5A7 7 0 1 1 8 1a6.9 6.9 0 0 1 4.9 2l1.1-1.1V6h-4.1l1.5-1.5A5.5 5.5 0 0 0 8 2.5z"/></svg></button>
+      <button class="tb-btn" title="Restart the Kernel, then re-run the whole notebook"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2 3.5v9l5.5-4.5L2 3.5zm6.5 0v9L14 8 8.5 3.5z"/></svg></button>
+    </div>
+    <select class="tb-select"><option>Code</option><option>Markdown</option><option>Raw NBConvert</option></select>
+    <div class="tb-group">
+      <button class="tb-btn" title="open the command palette"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M1 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4zm2 1v2h2V5H3zm3 0v2h2V5H6zm3 0v2h2V5H9zm3 0v2h2V5h-2zM3 8v2h2V8H3zm3 0v2h5V8H6zm6 0v2h2V8h-2z"/></svg></button>
+    </div>
+  </div>
+  </div>
+
+  <div class="jp-notebook">
+    <div class="jp-cell">
+      <div class="jp-prompt">In [1]:</div>
+      <div class="jp-input-area">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code id="code-block" contenteditable=\"true\" spellcheck=\"false\"><span class="tok-kw">import</span> pandas <span class="tok-kw">as</span> pd 
+<span class="tok-kw">from</span> scipy <span class="tok-kw">import</span> stats
+
+df = pd.read_csv(<span class="tok-string">&quot;luggage.csv&quot;</span>)
+
+wingA = df[<span class="tok-string">&quot;WingA&quot;</span>]
+wingB = df[<span class="tok-string">&quot;WingB&quot;</span>]
+
+t_stat, p_value = stats.ttest_ind(wingA, wingB, equal_var=<span class="tok-kw">False</span>)
+<span class="tok-builtin">print</span>(<span class="tok-string">&quot;t_stat: &quot;</span>, t_stat)
+<span class="tok-builtin">print</span>(<span class="tok-string">&quot;p_value: &quot;</span>, p_value)
+
+alpha = <span class="tok-number">0.05</span>
+
+<span class="tok-kw">if</span> p_value &lt; alpha:
+    <span class="tok-builtin">print</span>(<span class="tok-string">&quot;Reject H0: mean time differs between Wing A and Wing B&quot;</span>)
+<span class="tok-kw">else</span>:
+    <span class="tok-builtin">print</span>(<span class="tok-string">&quot;Failed to Reject H0: there is no significant difference between the wings&quot;</span>)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function copyCode(btn) {
+      const text = document.getElementById("code-block").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "Copy";
+          btn.classList.remove("copied");
+        }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
